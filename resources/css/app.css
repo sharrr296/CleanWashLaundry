@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/*
+ * CleanWash: hitam dan kuning kunyit.
+ * Abu-abu dibuat hangat (bukan abu kebiruan bawaan Tailwind) supaya terasa
+ * seperti kertas nota dan label cucian, bukan dashboard template.
+ * Kelas zinc/yellow/emerald/red/amber yang sudah dipakai di Blade otomatis
+ * ikut berubah lewat override palet di bawah.
+ */
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-cw-black: #000000;
+    --color-cw-yellow: #ffc800;
+    --color-cw-amber: #e3ae00;
+
+    /* Abu-abu hangat */
+    --color-zinc-50: #faf8f1;
+    --color-zinc-100: #f1eee3;
+    --color-zinc-200: #e2ded0;
+    --color-zinc-300: #c9c4b4;
+    --color-zinc-400: #a09b8b;
+    --color-zinc-500: #7b776a;
+    --color-zinc-600: #57544a;
+    --color-zinc-700: #3b3932;
+    --color-zinc-800: #26241f;
+    --color-zinc-900: #171613;
+    --color-zinc-950: #0d0c0a;
+
+    /* Kuning kunyit */
+    --color-yellow-200: #ffeb9e;
+    --color-yellow-300: #ffdd55;
+    --color-yellow-400: #ffc800;
+    --color-yellow-500: #e3ae00;
+
+    /* Status: tetap terbaca di atas hitam, tapi lebih hangat */
+    --color-emerald-200: #d3efb8;
+    --color-emerald-300: #b0e283;
+    --color-emerald-400: #8bd256;
+    --color-emerald-500: #66b83a;
+    --color-red-200: #ffcdc4;
+    --color-red-300: #ffa699;
+    --color-red-400: #ff8070;
+    --color-red-500: #ee5640;
+    --color-amber-300: #ffb866;
+    --color-amber-400: #ff9f2e;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: #000000;
+        color: var(--color-zinc-100);
+        font-family: var(--font-sans);
+        font-feature-settings: 'tnum' 1;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    ::selection {
+        background: var(--color-yellow-400);
+        color: #000;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-yellow-400);
+        outline-offset: 2px;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgb(255 200 0 / 0.22);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-zinc-500);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    /* Label gantung khas cucian: dipakai sekali di hero sebagai elemen utama */
+    .cw-tag {
+        position: relative;
+        background: var(--color-yellow-400);
+        color: #000;
+        border-radius: 14px 14px 10px 10px;
+        padding: 3.25rem 1.75rem 1.75rem;
+    }
+
+    .cw-tag::before {
+        content: '';
+        position: absolute;
+        top: 1.1rem;
+        left: 50%;
+        width: 1.1rem;
+        height: 1.1rem;
+        transform: translateX(-50%);
+        border-radius: 9999px;
+        background: #000;
+        box-shadow: inset 0 0 0 3px #000, 0 0 0 5px rgb(0 0 0 / 0.12);
+    }
+
+    .cw-tag::after {
+        content: '';
+        position: absolute;
+        top: 1.65rem;
+        left: 50%;
+        width: 2px;
+        height: 2rem;
+        background: transparent;
+    }
+
+    /* Garis putus-putus seperti sobekan nota */
+    .cw-tear {
+        border-top: 2px dashed rgb(0 0 0 / 0.35);
+    }
+
+    /* Tanda aktif di sidebar */
+    .cw-nav-active {
+        position: relative;
+        background: var(--color-zinc-900);
+        color: var(--color-yellow-400);
+        font-weight: 600;
+    }
+
+    .cw-nav-active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        bottom: 0.5rem;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--color-yellow-400);
+    }
+}
+
+@media print {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .print-card,
+    .print-card * {
+        color: #111827 !important;
+        border-color: #d4d4d8 !important;
+        box-shadow: none !important;
+    }
+    .print-card {
+        background: #ffffff !important;
+    }
+    .print-card [class*="bg-"] {
+        background: #f9fafb !important;
+    }
+}
